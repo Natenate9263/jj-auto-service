@@ -35,10 +35,17 @@ h1,h2,.fig,.say,.paint,.mm{font-weight:850;font-stretch:118%;letter-spacing:-.03
 .nav.hide{translate:0 calc(-100% - 40px)}.nav.lite{color:#fff}
 .mark{font-weight:850;font-stretch:120%;letter-spacing:-.03em;text-decoration:none;margin-right:auto;font-size:1.125rem;transition:opacity .25s,translate .35s var(--out)}
 .js .nav.first .mark{opacity:0;translate:0 -10px;pointer-events:none}
-.nav nav{display:none}.nav ul{display:flex;list-style:none;padding:0}.nav nav a{display:block;padding:12px 15px;text-decoration:none;font-weight:650;background:linear-gradient(currentColor,currentColor) 15px 34px/0 2px no-repeat;transition:background-size .3s var(--out)}
+.nav ul{display:flex;list-style:none;padding:0}.nav nav a{display:block;padding:12px 15px;text-decoration:none;font-weight:650;background:linear-gradient(currentColor,currentColor) 15px 34px/0 2px no-repeat;transition:background-size .3s var(--out)}
 .nav nav a:hover,.nav nav a.here{background-size:calc(100% - 30px) 2px}
 .nav-call{display:flex;gap:9px;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 13px;background:var(--ox);color:#fff;border-radius:4px;font-weight:750;text-decoration:none;transition:scale .16s var(--out),opacity .25s,visibility .25s}.nav-call:active{scale:.95}
-@media(max-width:560px){.nav-call span{display:none}}@media(min-width:960px){.nav nav{display:block}}
+@media(max-width:560px){.nav-call span{display:none}}.burger{display:none}.lede{font-size:clamp(1.0625rem,1.25cqw,1.25rem);font-weight:550;margin-top:12px}
+@media(max-width:959px){
+ .nav-call{background:none;color:inherit;padding:0}.nav-call span{display:none}
+ .js .burger{display:grid;place-items:center;align-content:center;gap:7px;width:46px;height:46px;border:0;background:none;padding:0;margin-right:-10px;cursor:pointer}.burger i{width:24px;height:2.5px;background:currentColor;transition:translate .28s var(--out),rotate .28s var(--out)}
+ .open .burger i:first-child{translate:0 4.75px;rotate:45deg}.open .burger i:last-child{translate:0 -4.75px;rotate:-45deg}
+ .nav nav{display:none}.js .nav nav{display:block;position:absolute;left:0;right:0;top:0;z-index:-1;background:var(--tar);padding:72px var(--pad) 20px;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .34s var(--inout),visibility .34s}
+ .js .nav.open nav{visibility:visible;clip-path:inset(0)}.nav.open{color:var(--paint)!important}.nav.open .mark{opacity:1!important;translate:0 0!important}.nav ul{display:grid}.nav nav a{padding:15px 0;font-size:1.1875rem;border-top:1px solid rgb(255 255 255/.16);background:none!important}
+}
 
 /* ---- shopfront ---- */
 .stage{position:relative;height:100svh;min-height:600px;overflow:clip;container-type:size;--res:clamp(204px,26.5cqh,300px);--bw:100cqw;--bh:56.25cqw;--curb:.7245}
@@ -69,19 +76,19 @@ html:not(.js) .stage .say,html:not(.js) .inside,html:not(.js) .hint{display:none
 @media(min-width:761px) and (max-aspect-ratio:1/1){.stage{--bw:150cqw;--bh:84.375cqw;--res:clamp(300px,37cqh,520px)}h1{font-size:8.4cqw}.lot{grid-template-columns:1fr}.close .stage{--res:clamp(320px,40cqh,560px)!important}.glow{width:88%!important}}
 @media(max-width:760px){
  .demo{background:#c9e2f4}.night .demo{background:#0a1026}
- .stage{--bh:177.78cqw;--curb:.8435;--res:clamp(262px,31.5cqh,340px);min-height:calc(150vw + 244px)}.nav.first .nav-call{opacity:0;visibility:hidden}
+ .stage{--bh:177.78cqw;--curb:.8435;--res:clamp(262px,31.5cqh,330px);min-height:calc(150vw + 250px)}.nav.first .nav-call{display:none}.nav.first:not(.open){top:0;padding-top:0;padding-bottom:0}.demo{padding-right:76px}
  .plate.d{background-image:var(--md)}.plate.n{background-image:var(--mn)}
  .bay.b1{left:8.77%;top:50.99%;width:82.46%;height:33.06%}.bay.b2{display:none}.door .d{background-image:var(--mdd)}.door .n{background-image:var(--mnd)}
- .lot{grid-template-columns:1fr;gap:14px}h1{font-size:min(11.2cqw,5rem)}.lot-r{justify-items:stretch}.acts .btn{flex:1 1 auto;padding:0 12px;font-size:1rem}.hint{justify-content:space-between}.plate{mask-image:linear-gradient(#000 90%,transparent 99.5%)}.stack3 .st-in{padding-bottom:max(15vh,132px)}
+ .lot{grid-template-columns:1fr;gap:14px}h1{font-size:min(11.2cqw,5rem)}.lot-r{justify-items:stretch}.acts .btn{flex:1 1 auto;padding:0 12px;font-size:1rem}.pull{display:none}.lede{text-wrap:balance;margin-top:7px;font-size:.9375rem;line-height:1.35}.lot-r{grid-template-columns:1fr auto;align-items:center}.lot-r .status{font-size:.9375rem}.hint{font-size:.875rem}.lt{min-width:0}.lot-r .acts{grid-column:1/-1;grid-row:2}.plate{mask-image:linear-gradient(#000 90%,transparent 99.5%)}.stack3 .st-in{padding-bottom:max(15vh,132px)}
 }
 
 /* short, wide windows: the painted sign fills the top, so the menu waits until you scroll */
-@media(min-width:761px) and (min-aspect-ratio:17/10){.nav.first nav,.nav.first .nav-call{opacity:0;visibility:hidden}.nav nav{transition:opacity .25s,visibility .25s}.demo{background:#c9e2f4}.night .demo{background:#0a1026}}
+@media(min-width:761px) and (min-aspect-ratio:17/10){.nav.first nav,.nav.first .nav-call{display:none}.nav nav{transition:opacity .25s,visibility .25s}.demo{background:#c9e2f4}.night .demo{background:#0a1026}}
 
 /* ---- pads ---- */
 .pads{position:relative;background:radial-gradient(90% 60% at 62% 58%,#3a2c27,#1a1615 62%,#121011);color:var(--paint);overflow:clip;padding:clamp(76px,10vh,120px) 0 clamp(48px,7vh,90px)}
 .pads-t{padding:0 var(--pad);display:grid;gap:28px;position:relative;z-index:2}
-.pads h2{font-size:clamp(2.7rem,5.2vw,5.8rem);max-width:8em}
+.pads h2{font-size:clamp(2.4rem,4.3vw,5rem);max-width:11.5em}
 .read{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:start}
 .mm{font-size:clamp(2.4rem,4.3vw,4.6rem);min-width:4.4em;white-space:nowrap;color:#ffb35c}.hot .mm{color:#ff7a5c}
 .verdict{position:relative;min-height:7.6em;overflow:clip}.verdict>div{grid-area:1/1}.verdict strong{display:block;font-size:clamp(1.5rem,2.3vw,2.2rem);font-stretch:112%;font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:.12em 0 .3em}.verdict p{max-width:26rem;font-size:1.125rem;line-height:1.45}
@@ -105,7 +112,7 @@ input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:line
 input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:36px;margin-top:-14px;background:var(--paint);border-radius:4px;box-shadow:0 3px 10px rgb(0 0 0/.5);border:0}
 input[type=range]::-moz-range-thumb{width:22px;height:36px;background:var(--paint);border-radius:4px;border:0}
 @media(min-width:900px){.pads-t{grid-template-columns:1.15fr 1fr;align-items:start;gap:5vw}.read{grid-template-columns:1fr;gap:4px;padding-top:.6vw}.pads-b{grid-template-columns:1.15fr 1fr;gap:4px 5vw}.pads-b label,.pads-b input{grid-column:1}.pads-b .fine{grid-column:2;grid-row:1/3}}
-@media(max-width:899px){.mm{min-width:0}.read{grid-template-columns:1fr}.verdict{min-height:9.4em}.brake{height:300px}}
+@media(max-width:899px){.mm{min-width:0}.read{grid-template-columns:1fr}.verdict{min-height:7.6em}.brake{height:270px;margin-top:0}}
 
 /* ---- stories ---- */
 .stories{background:#000;color:#fff}.st-stage{position:relative}
@@ -125,6 +132,7 @@ html:not(.stack3) .st-in{display:grid;grid-template-columns:none;justify-items:s
 .stack3 .src{position:absolute;left:0;bottom:clamp(6px,1.6vh,18px);z-index:9;max-width:60rem}
 @media(min-width:900px){.a2{align-items:flex-start}.a2 .st-in{padding-top:13vh;justify-items:end;text-align:right}.a2 .tale{text-align:left}.a1 .st-in{grid-template-columns:auto 1fr;column-gap:4vw}.a1 .tag{grid-column:1/-1}.a1 .tale{align-self:end;max-width:22rem;padding-bottom:2.2vw}.a1 .fig{font-size:clamp(8rem,25vw,27rem)}.stack3 .a1 .fig{min-width:2.72em}.a2 .fig{font-size:clamp(8rem,23vw,25rem)}}
 
+@media(max-width:899px){.stack3 .a2 .fig{font-size:min(23.5vw,11rem)}}
 /* ---- services ---- */
 .work{background:var(--tar2);color:var(--paint);padding:clamp(76px,10vh,120px) 0 0}
 .work-t{padding:0 var(--pad) clamp(32px,5vh,56px);display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:end}
@@ -144,7 +152,7 @@ html:not(.stack3) .st-in{display:grid;grid-template-columns:none;justify-items:s
 .nm{position:absolute;left:24px;bottom:34px;writing-mode:vertical-rl;rotate:180deg;color:var(--ox2);font-size:clamp(1.6rem,min(3.5vw,5.9svh),3.5rem);line-height:1;letter-spacing:-.03em;white-space:nowrap;transition:opacity .15s}
 .nm2{position:absolute;z-index:2;left:24px;bottom:104px;color:#fff;font-size:clamp(2.2rem,4vw,4.2rem);line-height:1;letter-spacing:-.035em;font-weight:850;font-stretch:118%;white-space:nowrap;opacity:0;translate:0 24px;transition:opacity .15s,translate .4s var(--out);pointer-events:none}
 .dr.open .nm{opacity:0}.dr.open .nm2{opacity:1;translate:0 0;transition:opacity .3s .22s,translate .6s .22s var(--out)}
-@media(max-width:1040px){.in p{width:15.5rem;font-size:1.0625rem}}@media(max-width:760px){.in p{width:min(24rem,calc(100vw - 72px))}.doors{flex-direction:column;height:auto;gap:10px;padding:0 10px 10px}.dr{flex:none;height:92px;transition:height .55s var(--inout)}.dr.open{height:330px}.nm{writing-mode:horizontal-tb;rotate:none;bottom:32px;font-size:1.75rem;left:20px}.nm2{left:20px;bottom:112px;font-size:2rem}.in p{left:20px}}
+@media(max-width:1040px){.in p{width:15.5rem;font-size:1.0625rem}}@media(max-width:760px){.in p{width:min(24rem,calc(100vw - 72px))}.doors{flex-direction:column;height:auto;gap:10px;padding:0 10px 10px}.slat{background:repeating-linear-gradient(#f0eee9 0 2px,#d9d6cf 2px 30px,#a19e98 30px 33px,#7b7974 33px 34px);background-position:0 7px}.dr{flex:none;height:84px;transition:height .55s var(--inout)}.dr.open{height:330px}.nm{writing-mode:horizontal-tb;rotate:none;bottom:auto;top:41px;line-height:30px;font-size:1.5rem;left:20px}.nm2{left:20px;bottom:112px;font-size:2rem}.in p{left:20px}}
 
 /* ---- visit ---- */
 .visit{background:var(--sky);color:var(--ink);padding:clamp(80px,14vh,170px) var(--pad);display:grid;gap:48px;position:relative;overflow:clip}
@@ -165,7 +173,7 @@ address{font-style:normal;margin:28px 0 14px}address b{display:block;font-size:1
 .glow{left:3%;width:58%;top:calc(100cqh - var(--res) - .37*var(--bh));height:calc(.36*var(--bh));background:radial-gradient(60% 90% at 50% 70%,#ffd79a,#a8672c 60%,#3a2414)}
 .paint{grid-column:1/-1;font-size:min(10.9cqw,24cqh);line-height:.9;text-decoration:none;white-space:nowrap;letter-spacing:-.05em;transform:perspective(620px) rotateX(24deg);transform-origin:50% 100%;mask:var(--worn) 0 0/320px;justify-self:center;color:#e9e6df;transition:color .25s}
 @media(hover:hover){.paint:hover{color:#ffd35c}}
-.foot{grid-column:1/-1;font-size:.875rem;line-height:1.5;color:#b7bccb;max-width:72rem}
+.foot summary{cursor:pointer;font-weight:650;padding:4px 0}.foot{grid-column:1/-1;font-size:.875rem;line-height:1.5;color:#b7bccb;max-width:72rem}
 @media(max-width:760px){.paint{font-size:10.1cqw}.close .stage{--res:clamp(300px,38cqh,360px);height:max(100svh,820px)}.glow{left:6%;width:88%}.close .lot{bottom:20px}}
 
 @media(min-width:761px) and (min-aspect-ratio:17/10){.close .stage{--res:clamp(230px,30cqh,360px);height:max(100svh,61vw)}}
@@ -180,8 +188,9 @@ address{font-style:normal;margin:28px 0 14px}address b{display:block;font-size:1
 <aside class="demo" aria-label="About this page">Unofficial design concept. Not made for, approved by or connected to J&amp;J Auto Service.</aside>
 <header class="nav" id="nav">
   <a class="mark" href="#top">J&amp;J Auto Service</a>
-  <nav aria-label="Main"><ul><li><a href="#pads">Brake pads</a></li><li><a href="#stories">Stories</a></li><li><a href="#work">Services</a></li><li><a href="#visit">Hours</a></li></ul></nav>
+  <nav aria-label="Main" id="menu"><ul><li><a href="#work">Services</a></li><li><a href="#pads">Brake pad check</a></li><li><a href="#stories">Customer stories</a></li><li><a href="#visit">Hours and location</a></li></ul></nav>
   <a class="nav-call" href="tel:+17145252415" aria-label="Call the shop at (714) 525-2415"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><span>(714) 525-2415</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
 </header>
 
 <main>
@@ -196,7 +205,8 @@ address{font-style:normal;margin:28px 0 14px}address b{display:block;font-size:1
       <div class="plate d" role="img" aria-label="Sunlit stucco shopfront with J&amp;J Auto Service, alignment, brakes, air-cond and tune-up painted on the wall"></div><div class="plate n" aria-hidden="true"></div>
     </div>
     <div class="lot">
-      <h1><span>If it can wait,</span> <span>they'll tell you.</span></h1>
+      <div class="lot-l"><h1><span>If it can wait,</span> <span>they'll tell you.</span></h1>
+      <p class="lede">Auto repair in Fullerton. 4.8 stars from 196 Google reviews.</p></div>
       <div class="lot-r">
         <p class="status"><i aria-hidden="true"></i><span id="status">Mon to Fri 8 to 5:30, Sat 8 to 3</span></p>
         <div class="acts"><a class="btn" href="tel:+17145252415"><span class="roll" data-t="Call (714) 525-2415">Call (714) 525-2415</span></a><a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=J%26J+Auto+Service+300+Magnolia+Ave+Fullerton+CA+92833" target="_blank" rel="noopener"><span class="roll" data-t="Directions">Directions</span></a></div>
@@ -210,7 +220,7 @@ address{font-style:normal;margin:28px 0 14px}address b{display:block;font-size:1
 
 <section class="pads" id="pads" aria-labelledby="pads-h">
   <div class="pads-t">
-    <h2 id="pads-h">How much is left on yours?</h2>
+    <h2 id="pads-h">How worn are your brake pads?</h2>
     <div class="read"><p class="mm" aria-hidden="true"><span id="mmv">7.0</span> mm</p><div class="verdict" id="verdict"><div><strong>Leave them alone.</strong><p>There's plenty of pad left. Have them looked at again at your next service.</p></div></div></div>
   </div>
   <div class="brake" id="brake">
@@ -248,7 +258,7 @@ address{font-style:normal;margin:28px 0 14px}address b{display:block;font-size:1
 </section>
 
 <section class="work" id="work" aria-labelledby="work-h">
-  <div class="work-t"><h2 id="work-h">The everyday repairs</h2><p>For a major repair or an unusual car, call first and ask if it's a fit.</p></div>
+  <div class="work-t"><h2 id="work-h">What the shop does</h2><p>Everyday repairs and upkeep. For a major repair or an unusual car, call first.</p></div>
   <div class="doors" id="doors">
     <div class="dr open"><div class="in" id="d0"><img src="img/w1.webp" width="1012" height="781" loading="lazy" alt="Gloved hands checking a wheel and tire"><span class="nm2" aria-hidden="true">Alignment</span><p>If the car pulls to one side or the tires wear unevenly, start here.</p></div><h3><button type="button" aria-expanded="true" aria-controls="d0"><span class="slat"></span><span class="nm">Alignment</span></button></h3></div>
     <div class="dr"><div class="in" id="d1"><img src="img/w2.webp" width="1012" height="781" loading="lazy" alt="A brake disc and caliper up close"><span class="nm2" aria-hidden="true">Brakes</span><p>Pads, rotors and noises. One customer brought their own pads and had them fitted.</p></div><h3><button type="button" aria-expanded="false" aria-controls="d1"><span class="slat"></span><span class="nm">Brakes</span></button></h3></div>
@@ -282,10 +292,10 @@ address{font-style:normal;margin:28px 0 14px}address b{display:block;font-size:1
     <div class="sky" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div><div class="ground" aria-hidden="true"></div>
     <div class="shop" aria-hidden="true"><span class="bay b1"><span class="door"><i class="n"></i></span></span><span class="bay b2"><span class="door"><i class="n"></i></span></span><div class="plate n"></div></div>
     <div class="lot"><a class="paint" href="tel:+17145252415" aria-label="Call (714) 525-2415">(714) 525-2415</a>
-    <p class="foot">The building is a 3D model based on the real shopfront. Photos are licensed stock from Unsplash, not of J&amp;J or its owner, by @xalo_mustafa, @vixxer, @s_midili, @jimmynilssonmasth, @ben_brunner, @obionyeador and @introspectivedsgn. Details come from public listings and reviews, and the owner needs to confirm them.</p></div>
+    <div class="foot"><p>The building is a 3D model based on the real shopfront. Details come from public listings and reviews, and the owner needs to confirm them.</p><details><summary>Photo credits</summary><p>Photos are licensed stock from Unsplash, not of J&amp;J or its owner, by @xalo_mustafa, @vixxer, @s_midili, @jimmynilssonmasth, @ben_brunner, @obionyeador and @introspectivedsgn.</p></details></div></div>
   </div>
 </footer>
-<div class="dock" id="dock"><a class="btn" href="tel:+17145252415">Call the shop</a><a class="btn line" href="#visit">Hours</a></div>
+<div class="dock" id="dock"><a class="btn" href="tel:+17145252415">Call the shop</a><a class="btn line" href="#work">Services</a></div>
 <script src="main.js" defer></script>
 </body>
 </html>
